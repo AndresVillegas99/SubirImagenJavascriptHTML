@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    
+</head>
+<body>
+   
+    <p id="app">app</p>
+    <p id="id">id</p>
+    <p id="accion">accion</p>
+    <p id="nombre">nombre</p>
+    <form enctype="multipart/form-data" method="post" name="fileinfo" id="fileinfo">
+        <p>
+            <label
+              >Archivo a guardar:
+              <input type="file" name="adjunto" id="adjunto" required />
+            </label>
+          </p>
+        </form>
+    
+    <button onclick="enviar()">Enviar</button>
+    
+    <script type="text/javascript">
+        
+        function enviar(){
+            var hoy = new Date();
+
+            // Get the day of the month
+            var dd = hoy.getDate();
+
+            // Get the month (adding 1 because months are zero-based)
+            var mm = hoy.getMonth() + 1;
+
+            // Get the year
+            var yyyy = hoy.getFullYear();
+
+            var hor = hoy.getHours();
+
+            var min = hoy.getMinutes();
+
+            var sec = hoy.getSeconds();
+
+            // Add leading zero if the day is less than 10
+            if (dd < 10) {
+                dd = '0' + dd;
+            } 
+
+            // Add leading zero if the month is less than 10
+            if (mm < 10) {
+                mm = '0' + mm;
+            } 
+
+
+            hoy = yyyy + mm + dd + hor + min + sec;
+
+
+
+
+            const aplicacion = "AppImgWhatsapp";
+        var id = 1;
+        const accion = 'C';
+        var archivos = document.getElementById('adjunto');
+        var nombre= archivos.files[0].name;
+        var extension = nombre.split('.').pop();
+        const form = document.querySelector("#fileinfo");
+        const formData  = new FormData(form);
+        const dataS = ["aplicacion"];
+        formData.append("aplicacion",aplicacion);
+        formData.append("id",id);
+        formData.append("accion",accion);
+        formData.append("nombreArchivo",hoy+'.'+extension);
+      
+      document.getElementById("app").innerHTML = 'final';
+        var apiUrl = 'http://localhost:61843/api/ArchivoImagenWhatsapp';
+        fetch(apiUrl,{method: 'POST',
+    body: formData
+}).then(response => {
+          return response.json();
+        }).then(data => {
+          
+          console.log(data);
+        }).catch(err => {
+            document.getElementById("app").innerHTML = 'fallo';
+        });
+    }
+    </script>
+</body>
+</html>
